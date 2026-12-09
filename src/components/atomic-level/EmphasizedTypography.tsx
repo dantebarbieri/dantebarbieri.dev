@@ -5,7 +5,7 @@ import useTheme from '@mui/material/styles/useTheme'
 
 type Props = {
     innerText: string,
-    children: string | number | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | React.ReactFragment | React.ReactPortal
+    children: string | number | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal
 }
 
 const EmphasizedTypography = (props: Props) => {
