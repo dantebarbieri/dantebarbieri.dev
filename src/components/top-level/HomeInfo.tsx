@@ -37,15 +37,16 @@ const buttons = {
 const HomeInfo = (props: Props) => {
   return (
     <Box
-    display={'flex'}
-      flexDirection={'column'}
-      justifyContent={'space-around'}
-      alignItems={'center'}
-      height={'97.5vh'}
-      pl={theme.spacing(14)}
-      pr={theme.spacing(14)}
-      bgcolor={theme.palette.background.paper}
-    >
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        height: '97.5vh',
+        pl: theme.spacing(14),
+        pr: theme.spacing(14),
+        bgcolor: theme.palette.background.paper
+      }}>
       <img src={logo} alt="logo" height={theme.spacing(250)} style={{marginTop: theme.spacing(10)}} />
       <Typography variant='h3' align='center' sx={{marginTop: theme.spacing(12), marginBottom: theme.spacing(8) }}>
         Dante Barbieri
@@ -53,7 +54,11 @@ const HomeInfo = (props: Props) => {
       <Typography variant='h5' align='center' sx={{marginBottom: theme.spacing(12)}}>
         Software engineer &amp; pasta fanatic. Lover of systems programming, reading, and playing board games. 
       </Typography>
-      <Box marginBottom={theme.spacing(48)} sx={{[theme.breakpoints.down(1075)]: {marginBottom: theme.spacing(12)}}}>
+      <Box
+        sx={{
+          marginBottom: theme.spacing(48),
+          [theme.breakpoints.down(1075)]: {marginBottom: theme.spacing(12)}
+        }}>
         <NavButtons buttons={buttons} sxGroup={{[theme.breakpoints.down(1075)]: {
         flexDirection: 'column'
       }}} />
@@ -62,7 +67,7 @@ const HomeInfo = (props: Props) => {
         <SocialWidgets widgets={widgets} />
       </Box>
     </Box>
-  )
+  );
 }
 
 export default HomeInfo

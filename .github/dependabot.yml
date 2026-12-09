@@ -5,6 +5,17 @@ updates:
     schedule:
       interval: monthly
     groups:
+      # Peer-coupled packages must move together (including majors) or npm ci fails with ERESOLVE.
+      mui:
+        patterns:
+          - "@mui/*"
+          - "@emotion/*"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
       npm-minor-and-patch:
         update-types:
           - minor

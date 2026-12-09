@@ -5,7 +5,7 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 import LogoButton from '../mid-level/LogoButton'
 import SocialWidgets from '../mid-level/SocialWidgets';
-import useTheme from '@mui/material/styles/useTheme';
+import { useTheme } from '@mui/material/styles';
 
 const widgets = {
   github: {
