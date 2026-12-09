@@ -1,15 +1,5 @@
 import { createTheme, PaletteColorOptions, responsiveFontSizes } from '@mui/material/styles';
 
-declare module '@mui/material/styles' {
-  interface Theme {
-    spacing: (factor: number) => string
-  }
-  // allow configuration using `createTheme`
-  interface ThemeOptions {
-    spacing?: (factor: number) => string
-  }
-}
-
 const myGreen: PaletteColorOptions = {
   dark: '#63c191',
   light: '#c8fff4',
