@@ -1,5 +1,5 @@
 import AppBar from '@mui/material/AppBar'
-import useTheme from '@mui/material/styles/useTheme'
+import { useTheme } from '@mui/material/styles'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import LogoButton from '../mid-level/LogoButton'
 import NavButtons from '../mid-level/NavButtons'

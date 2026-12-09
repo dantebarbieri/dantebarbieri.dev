@@ -1,7 +1,7 @@
 import React from 'react'
 import Box from '@mui/material/Box'
 import { AppleIcon, AwsIcon, AzureIcon, CppIcon, JavaIcon, LatexIcon, LinuxIcon, PostgresqlIcon, ProcessingIcon, PythonIcon, ReactIcon, ShellIcon, TypescriptIcon, WindowsIcon } from '../atomic-level/TechnologyIcon'
-import useTheme from '@mui/material/styles/useTheme'
+import { useTheme } from '@mui/material/styles'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import useMediaQuery from '@mui/material/useMediaQuery'
@@ -18,12 +18,21 @@ const TechnologyGrid = (props: Props) => {
   const hideDividers = useMediaQuery(wrapQuery)
 
   return (
-    <Box display='flex' flexWrap='wrap' justifyContent='center' alignItems='center' m={10} sx={{
-      [wrapQuery]: {
-        flexDirection: 'column'
-      }
-    }}>
-      <Box textAlign='center'>
+    <Box
+      sx={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        m: 10,
+
+        [wrapQuery]: {
+          flexDirection: 'column'
+        }
+      }}>
+      <Box sx={{
+        textAlign: 'center'
+      }}>
         <Tooltip title='Windows' placement='top'>
           <WindowsIcon fontSize='large' sx={{ m: 2, '&:hover': { fill: theme.palette.secondary.main } }} />
         </Tooltip>
@@ -34,8 +43,14 @@ const TechnologyGrid = (props: Props) => {
           <AppleIcon fontSize='large' sx={{ m: 2, '&:hover': { fill: theme.palette.secondary.main } }} />
         </Tooltip>
       </Box>
-      {!hideDividers && <Typography fontSize='large' margin={4}>|</Typography>}
-      <Box textAlign='center'>
+      {!hideDividers && <Typography
+        sx={{
+          fontSize: 'large',
+          margin: 4
+        }}>|</Typography>}
+      <Box sx={{
+        textAlign: 'center'
+      }}>
         <Tooltip title='C++' placement='top'>
           <CppIcon fontSize='large' sx={{ m: 2, '&:hover': { fill: theme.palette.secondary.main } }} />
         </Tooltip>
@@ -64,8 +79,14 @@ const TechnologyGrid = (props: Props) => {
           <ShellIcon fontSize='large' sx={{ m: 2, '&:hover': { fill: theme.palette.secondary.main } }} />
         </Tooltip>
       </Box>
-      {!hideDividers && <Typography fontSize='large' margin={4}>|</Typography>}
-      <Box textAlign='center'>
+      {!hideDividers && <Typography
+        sx={{
+          fontSize: 'large',
+          margin: 4
+        }}>|</Typography>}
+      <Box sx={{
+        textAlign: 'center'
+      }}>
         <Tooltip title='Azure' placement='top'>
           <AzureIcon fontSize='large' sx={{ m: 2, '&:hover': { fill: theme.palette.secondary.main } }} />
         </Tooltip>
@@ -74,7 +95,7 @@ const TechnologyGrid = (props: Props) => {
         </Tooltip>
       </Box>
     </Box>
-  )
+  );
 }
 
 export default TechnologyGrid

@@ -1,6 +1,6 @@
-import { SvgIconTypeMap } from '@mui/material/SvgIcon/SvgIcon'
+import { SvgIconTypeMap } from '@mui/material/SvgIcon'
 import { OverridableComponent } from '@mui/material/OverridableComponent'
-import IconButton from '@mui/material/IconButton/IconButton'
+import IconButton from '@mui/material/IconButton'
 import React from 'react'
 import { theme } from '../../utils/theme'
 

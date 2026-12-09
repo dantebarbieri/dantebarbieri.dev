@@ -1,7 +1,7 @@
 import React from 'react'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
-import useTheme from '@mui/material/styles/useTheme'
+import { useTheme } from '@mui/material/styles'
 
 type Props = {
     innerText: string,

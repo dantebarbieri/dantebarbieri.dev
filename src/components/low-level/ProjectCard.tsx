@@ -6,7 +6,7 @@ import CardHeader from '@mui/material/CardHeader'
 import Button from '@mui/material/Button'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import useTheme from '@mui/material/styles/useTheme'
+import { useTheme } from '@mui/material/styles'
 import IconButton from '@mui/material/IconButton'
 import GitHub from '@mui/icons-material/GitHub'
 import Tooltip from '@mui/material/Tooltip'
@@ -87,24 +87,32 @@ const ProjectCard = (props: Props) => {
         {children}
       </Tooltip>
     }
-    return <Typography key={technology} color={theme.palette.primary.dark}>{technology}</Typography>
+    return <Typography key={technology} sx={{ color: theme.palette.primary.dark }}>{technology}</Typography>
   }
 
   return (
     <Card variant='outlined' sx={{ width: '30vw', m: 3.3, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', [theme.breakpoints.down('md')]: {
       width: '80%'
     } }}>
-      <CardHeader title={title} titleTypographyProps={{ color: theme.palette.secondary.main, align: 'center', pb: 3, mt: 1.3, fontWeight: 'bold' }} subheader={description} subheaderTypographyProps={{ color: theme.palette.primary.main, align: 'center' }} action={repository ? <IconButton sx={{ position: 'absolute', top: theme.spacing(1), right: theme.spacing(1) }} size='small' href={repository}><GitHub htmlColor={theme.palette.primary.dark} fontSize="small" /></IconButton> : undefined} sx={{ position: 'relative' }} />
+      <CardHeader title={title} subheader={description} slotProps={{
+        title: { align: 'center', sx: { color: theme.palette.secondary.main, pb: 3, mt: 1.3, fontWeight: 'bold' } },
+        subheader: { align: 'center', sx: { color: theme.palette.primary.main } }
+      }} action={repository ? <IconButton sx={{ position: 'absolute', top: theme.spacing(1), right: theme.spacing(1) }} size='small' href={repository}><GitHub htmlColor={theme.palette.primary.dark} fontSize="small" /></IconButton> : undefined} sx={{ position: 'relative' }} />
       <CardActions sx={{ justifyContent: 'center' }}>
         <Button variant='contained' href={href}><Typography variant='button'>Explore</Typography></Button>
       </CardActions>
       <CardContent>
-        <Box display='flex' flexWrap='wrap' justifyContent='space-evenly'>
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-evenly'
+          }}>
           {languages.map(language => tryReplaceTechnology(language))}
         </Box>
       </CardContent>
     </Card>
-  )
+  );
 }
 
 export default ProjectCard

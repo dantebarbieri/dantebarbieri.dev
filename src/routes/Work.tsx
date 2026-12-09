@@ -9,22 +9,55 @@ type Props = {}
 
 const Work = (props: Props) => {
   return (
-    <Box display='flex' flexDirection='column' alignItems='center' p={0} m={0}>
-      <Typography variant='h2' align='center' my={12}>Explore My Work</Typography>
-      <Box component='section' display='flex' flexDirection='column' alignItems='center'>
-        <Typography variant='h3' align='center' mt={12}>Featured Work</Typography>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        p: 0,
+        m: 0
+      }}>
+      <Typography variant='h2' align='center' sx={{
+        my: 12
+      }}>Explore My Work</Typography>
+      <Box
+        component='section'
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center'
+        }}>
+        <Typography variant='h3' align='center' sx={{
+          mt: 12
+        }}>Featured Work</Typography>
         <ProjectCards />
       </Box>
-      <Box component='section' display='flex' flexDirection='column' alignItems='center'>
-        <Typography variant='h3' align='center' mt={12}>Where I've Worked</Typography>
+      <Box
+        component='section'
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center'
+        }}>
+        <Typography variant='h3' align='center' sx={{
+          mt: 12
+        }}>Where I've Worked</Typography>
         <EmployerCards />
       </Box>
-      <Box component='section' display='flex' flexDirection='column' alignItems='center'>
-        <Typography variant='h3' align='center' mt={12}>Technologies</Typography>
+      <Box
+        component='section'
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center'
+        }}>
+        <Typography variant='h3' align='center' sx={{
+          mt: 12
+        }}>Technologies</Typography>
         <TechnologyGrid />
       </Box>
     </Box>
-  )
+  );
 }
 
 export default Work
